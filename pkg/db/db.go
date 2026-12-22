@@ -159,11 +159,14 @@ func Open(path string, opts *Options) (*DB, error) {
 	}
 	d, err := open(o, path, dbf, walf, createdDB || createdWAL)
 	if err != nil {
+		size, sizeErr := walf.Size()
 		walf.Close()
-		if createdWAL {
+		if createdWAL && sizeErr == nil && size <= wal.HeaderSize {
 			// The log did not exist before this call, so a failed Open
 			// leaves nothing behind. Remove it while the database file
 			// is still locked, so no other process can be using it yet.
+			// A log with more than a header stays: if the first checkpoint
+			// of a new database failed, it has the only complete copy.
 			// Best effort: the Open error is the one to report.
 			_ = o.FS.Remove(path + ".wal")
 		}
