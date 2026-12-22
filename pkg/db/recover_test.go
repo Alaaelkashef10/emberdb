@@ -269,7 +269,7 @@ func TestOpenRejectsForeignFile(t *testing.T) {
 		t.Fatal("Open changed a file it refused")
 	}
 	if _, ok := fs.ReadFile(walPath); ok {
-	t.Fatal("failed Open left a log behind")
+		t.Fatal("failed Open left a log behind")
 	}
 }
 

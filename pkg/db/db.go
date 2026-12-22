@@ -165,7 +165,7 @@ func Open(path string, opts *Options) (*DB, error) {
 			// leaves nothing behind. Remove it while the database file
 			// is still locked, so no other process can be using it yet.
 			// Best effort: the Open error is the one to report.
-			_ = o.fs.Remove(path + ".wal")
+			_ = o.FS.Remove(path + ".wal")
 		}
 		dbf.Close()
 		return nil, err

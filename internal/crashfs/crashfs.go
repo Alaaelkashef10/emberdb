@@ -231,7 +231,7 @@ func (fs *FS) WriteFile(name string, data []byte) {
 	fs.files[name] = &file{durable: b, entryDurable: true, current: append([]byte(nil), b...)}
 }
 
-// Remove deletes name.
+// Remove deletes name. The file does not come back after a crash.
 func (fs *FS) Remove(name string) error {
 	if _, err := fs.begin(Op{Kind: OpRemove, Name: name}); err != nil {
 		return err

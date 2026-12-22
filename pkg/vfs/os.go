@@ -21,6 +21,7 @@ func (osFS) OpenFile(name string) (File, bool, error) {
 
 func (osFS) SyncDir(dir string) error { return syncDir(dir) }
 func (osFS) Remove(name string) error { return os.Remove(name) }
+
 type osFile struct {
 	*os.File
 }
