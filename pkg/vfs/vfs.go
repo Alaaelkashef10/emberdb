@@ -32,6 +32,8 @@ type FS interface {
 	// SyncDir makes the creation of files in dir durable. Without it a crash
 	// can lose a newly created file even if its contents were synced.
 	SyncDir(dir string) error
+	// Remove deletes name.
+	Remove(name string) error
 }
 
 // OS is the file system of the operating system.

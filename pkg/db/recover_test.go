@@ -142,6 +142,9 @@ func TestStaleWALWithDeletedDatabaseRefused(t *testing.T) {
 	if _, err := Open(memPath, &o); !errors.Is(err, ErrWALMismatch) {
 		t.Fatalf("Open of an empty file with a stale log = %v, want ErrWALMismatch", err)
 	}
+	if _, ok := r.ReadFile(walPath); !ok {
+		t.Fatal("failed Open removed a log that was already there")
+	}
 }
 
 func TestFreshWALRebuildsDeletedNewDatabase(t *testing.T) {
@@ -264,6 +267,9 @@ func TestOpenRejectsForeignFile(t *testing.T) {
 	}
 	if got, _ := fs.ReadFile(memPath); !bytes.Equal(got, text) {
 		t.Fatal("Open changed a file it refused")
+	}
+	if _, ok := fs.ReadFile(walPath); ok {
+	t.Fatal("failed Open left a log behind")
 	}
 }
 

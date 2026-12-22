@@ -157,8 +157,15 @@ func Open(path string, opts *Options) (*DB, error) {
 	}
 	d, err := open(o, path, dbf, walf, createdDB || createdWAL)
 	if err != nil {
-		dbf.Close()
 		walf.Close()
+		if createdWAL {
+			// The log did not exist before this call, so a failed Open
+			// leaves nothing behind. Remove it while the database file
+			// is still locked, so no other process can be using it yet.
+			// Best effort: the Open error is the one to report.
+			_ = o.fs.Remove(path + ".wal")
+		}
+		dbf.Close()
 		return nil, err
 	}
 	return d, nil
